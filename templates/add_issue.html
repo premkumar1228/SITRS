@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h4>Create Issue (Admin)</h4>
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label>Title</label>
+            <input type="text" name="title" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control" rows="5" required></textarea>
+          </div>
+          <div class="row mb-3">
+            <div class="col">
+              <label>Category</label>
+              <input type="text" name="category" class="form-control">
+            </div>
+            <div class="col">
+              <label>Priority</label>
+              <select name="priority" class="form-select">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label>Assign to</label>
+            <select name="assignee" class="form-select">
+              <option value="">Unassigned</option>
+              {% for s in supports %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label>Create for user</label>
+            <select name="created_by" class="form-select">
+              <option value="">Admin (self)</option>
+              {% for u in users %}
+                <option value="{{ u.id }}">{{ u.name }} ({{ u.email }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label>Attachments</label>
+            <input type="file" name="attachments" multiple class="form-control">
+          </div>
+
+          <button class="btn btn-primary">Create</button>
+          <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

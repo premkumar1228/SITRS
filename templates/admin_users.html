@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h3>Pending IT Support Approvals</h3>
+{% if pending %}
+  <table class="table">
+    <thead><tr><th>Name</th><th>Email</th><th>Registered</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for u in pending %}
+      <tr>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.created_at }}</td>
+        <td>
+          <form method="post" action="{{ url_for('approve_user', user_id=u.id) }}" style="display:inline">
+            <button class="btn btn-sm btn-success">Approve</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No pending IT Support approvals.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+name,email,password,role
+Admin User,admin@example.com,admin123,admin
+Support Staff,support@example.com,support123,support
+Student One,student1@example.com,student123,user
+Student Two,student2@example.com,student123,user
+Student Three,student3@example.com,student123,user
+Student Four,student4@example.com,student123,user
+Support Staff Two,support2@example.com,support123,support
+description,category,priority
+"WiFi disconnects frequently and can't access internet in hostel.",Network,High
+"Cannot login to the college portal with correct password, authentication failure.",Authentication,Medium
+"Projector in lab shows no signal; tried different HDMI cable.",Hardware,Low
+"Printer in library jams and produces blank pages.",Hardware,Medium
+"Slow internet and intermittent timeouts when opening websites.",Network,Medium
+"Forgot my campus account password and can't reset.",Authentication,High
+"Computer in lab has Blue Screen error during boot.",Hardware,High
+"Email notifications for assignments are not being received.",Notification,Medium
+"Unable to access certain websites on campus WiFi.",Network,Low 

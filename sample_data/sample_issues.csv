@@ -1,0 +1,8 @@
+description,category,priority
+"WiFi disconnects frequently and can't access internet in hostel.",Network,High
+"Cannot login to the college portal with correct password, authentication failure.",Authentication,Medium
+"Projector in lab shows no signal; tried different HDMI cable.",Hardware,Low
+"Printer in library jams and produces blank pages.",Hardware,Medium
+"Slow internet and intermittent timeouts when opening websites.",Network,Medium
+"Forgot my campus account password and can't reset.",Authentication,High
+"Computer in lab has Blue Screen error during boot.",Hardware,High

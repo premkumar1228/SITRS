@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Issues</h3>
+  {% if current_user.is_admin() %}
+    <a class="btn btn-primary" href="{{ url_for('admin_add_issue') }}">Add Issue (Admin)</a>
+  {% endif %}
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr><th>#</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for it in issues %}
+    <tr>
+      <td>{{ it.id }}</td>
+      <td><a href="{{ url_for('issue_detail', issue_id=it.id) }}">{{ it.title }}</a></td>
+      <td>{{ it.category or 'N/A' }}</td>
+      <td>{{ it.priority or 'N/A' }}</td>
+      <td>
+        {{ it.status }}
+        {% if it.status=='Completed' and it.completed_at %}
+          <span class="badge bg-success">Completed</span>
+        {% endif %}
+      </td>
+      <td>{{ it.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('issue_detail', issue_id=it.id) }}">View</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

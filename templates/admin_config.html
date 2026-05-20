@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h3>Configuration (Admin)</h3>
+<div class="card p-3">
+  <p><strong>Mail Server:</strong> {{ cfg.mail_server }}</p>
+  <p><strong>Mail Username (masked):</strong> {{ cfg.mail_username }}</p>
+  <p><strong>Gemini configured:</strong> {{ 'Yes' if cfg.gemini_present else 'No' }}</p>
+  <p><strong>Gemini URL:</strong> {{ cfg.gemini_url }}</p>
+</div>
+{% endblock %}
